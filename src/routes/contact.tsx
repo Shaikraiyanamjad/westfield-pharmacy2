@@ -5,11 +5,13 @@ import { PageShell, PageHero } from "@/components/site/PageShell";
 import { pageMeta } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageMeta({
-    title: "Contact Us",
-    description: "Contact Westfield Pharmacy — phone 201-368-3333, fax 201-368-3334. Visit us in Westfield, Indiana.",
-    path: "/contact",
-  }),
+  head: () =>
+    pageMeta({
+      title: "Contact Us",
+      description:
+        "Contact Westfield Pharmacy — phone 201-368-3333, fax 201-368-3334. Visit us in Westfield, Indiana.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 
@@ -28,7 +30,12 @@ function ContactPage() {
           {[
             { icon: Phone, label: "Phone", value: "201-368-3333", href: "tel:2013683333" },
             { icon: Printer, label: "Fax", value: "201-368-3334" },
-            { icon: Mail, label: "Email", value: "care@westfieldrx.com", href: "mailto:care@westfieldrx.com" },
+            {
+              icon: Mail,
+              label: "Email",
+              value: "care@westfieldrx.com",
+              href: "mailto:care@westfieldrx.com",
+            },
             { icon: MapPin, label: "Location", value: "Westfield, Indiana" },
             { icon: Clock, label: "Hours", value: "Mon–Fri 9–7 · Sat 10–5 · Sun Closed" },
           ].map((c) => (
@@ -41,14 +48,20 @@ function ContactPage() {
                 <c.icon className="h-5 w-5" />
               </span>
               <div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">{c.label}</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                  {c.label}
+                </div>
                 <div className="mt-1 font-display font-semibold">{c.value}</div>
               </div>
             </a>
           ))}
           <div className="rounded-2xl border border-accent/30 bg-accent/10 p-5">
-            <div className="text-xs font-semibold uppercase tracking-wider text-accent">Emergency</div>
-            <p className="mt-1 text-sm text-foreground">For medical emergencies, please dial 911 immediately.</p>
+            <div className="text-xs font-semibold uppercase tracking-wider text-accent">
+              Emergency
+            </div>
+            <p className="mt-1 text-sm text-foreground">
+              For medical emergencies, please dial 911 immediately.
+            </p>
           </div>
         </div>
 
@@ -63,7 +76,10 @@ function ContactPage() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setSent(true);
+            }}
             className="rounded-3xl border border-border bg-card p-6 shadow-elegant md:p-8"
           >
             {sent ? (
@@ -72,17 +88,36 @@ function ContactPage() {
                   <Check className="h-8 w-8" />
                 </span>
                 <h3 className="mt-4 font-display text-xl font-bold">Message sent!</h3>
-                <p className="mt-2 text-muted-foreground">We'll get back to you within one business day.</p>
+                <p className="mt-2 text-muted-foreground">
+                  We'll get back to you within one business day.
+                </p>
               </div>
             ) : (
               <div className="space-y-4">
                 <h2 className="font-display text-xl font-bold">Send us a message</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <input required placeholder="Your name" className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                  <input required type="email" placeholder="Email" className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                  <input
+                    required
+                    placeholder="Your name"
+                    className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                  <input
+                    required
+                    type="email"
+                    placeholder="Email"
+                    className="rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
                 </div>
-                <input placeholder="Subject" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                <textarea required rows={5} placeholder="How can we help?" className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input
+                  placeholder="Subject"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+                <textarea
+                  required
+                  rows={5}
+                  placeholder="How can we help?"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
                 <button className="rounded-full bg-gradient-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-elegant">
                   Send Message
                 </button>

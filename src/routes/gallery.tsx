@@ -12,11 +12,13 @@ const g5 = "/images/g5.jpg";
 const g6 = "/images/g6.jpg";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => pageMeta({
-    title: "Gallery",
-    description: "Take a look inside Westfield Pharmacy — our store, products, vaccination area, and friendly staff in Westfield, Indiana.",
-    path: "/gallery",
-  }),
+  head: () =>
+    pageMeta({
+      title: "Gallery",
+      description:
+        "Take a look inside Westfield Pharmacy — our store, products, vaccination area, and friendly staff in Westfield, Indiana.",
+      path: "/gallery",
+    }),
   component: GalleryPage,
 });
 
@@ -74,10 +76,17 @@ function GalleryPage() {
               transition={{ delay: i * 0.04 }}
               className="group relative block w-full overflow-hidden rounded-2xl shadow-card"
             >
-              <img src={item.src} alt={item.title} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-110" />
+              <img
+                src={item.src}
+                alt={item.title}
+                loading="lazy"
+                className="w-full transition-transform duration-700 group-hover:scale-110"
+              />
               <div className="absolute inset-0 flex items-end bg-gradient-to-t from-primary-dark/80 via-transparent to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
                 <div className="text-left text-primary-foreground">
-                  <div className="text-xs uppercase tracking-wider text-accent-light">{item.cat}</div>
+                  <div className="text-xs uppercase tracking-wider text-accent-light">
+                    {item.cat}
+                  </div>
                   <div className="font-display text-base font-semibold">{item.title}</div>
                 </div>
               </div>
@@ -95,7 +104,10 @@ function GalleryPage() {
             onClick={() => setLightbox(null)}
             className="fixed inset-0 z-[60] grid place-items-center bg-primary-dark/90 p-4 backdrop-blur"
           >
-            <button onClick={() => setLightbox(null)} className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white">
+            <button
+              onClick={() => setLightbox(null)}
+              className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white"
+            >
               <X className="h-5 w-5" />
             </button>
             <motion.img

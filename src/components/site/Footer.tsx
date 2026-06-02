@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { Pill, Phone, Printer, MapPin, Clock, Mail, Globe, MessageCircle, Heart } from "lucide-react";
+import {
+  Pill,
+  Phone,
+  Printer,
+  MapPin,
+  Clock,
+  Mail,
+  Globe,
+  MessageCircle,
+  Heart,
+} from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,17 +19,17 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-            <img
-              src="/images/logo.jpg"
-              alt="Westfield Pharmacy logo"
-              className="h-10 max-w-[140px] min-w-[40px] object-contain"
-            />
-            <span className="sr-only">Westfield Pharmacy</span>
-          </div>
-          <p className="mt-4 text-sm text-primary-foreground/75">
-            Your trusted community pharmacy in Westfield, Indiana. Personalized care
-            backed by modern technology.
-          </p>
+              <img
+                src="/images/logo.jpg"
+                alt="Westfield Pharmacy logo"
+                className="h-10 max-w-[140px] min-w-[40px] object-contain"
+              />
+              <span className="sr-only">Westfield Pharmacy</span>
+            </div>
+            <p className="mt-4 text-sm text-primary-foreground/75">
+              Your trusted community pharmacy in Westfield, Indiana. Personalized care backed by
+              modern technology.
+            </p>
             <div className="mt-5 flex gap-3">
               {[Globe, MessageCircle, Heart].map((Icon, i) => (
                 <a
@@ -35,7 +45,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">Quick Links</h4>
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">
+              Quick Links
+            </h4>
             <ul className="mt-4 space-y-2 text-sm">
               {[
                 ["/about", "About Us"],
@@ -56,21 +68,40 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">Contact</h4>
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">
+              Contact
+            </h4>
             <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2"><Phone className="mt-0.5 h-4 w-4 text-accent" /><a href="tel:2013683333">201-368-3333</a></li>
-              <li className="flex items-start gap-2"><Printer className="mt-0.5 h-4 w-4 text-accent" /> Fax: 201-368-3334</li>
-              <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-accent" /> Westfield, Indiana</li>
-              <li className="flex items-start gap-2"><Mail className="mt-0.5 h-4 w-4 text-accent" /> care@westfieldrx.com</li>
+              <li className="flex items-start gap-2">
+                <Phone className="mt-0.5 h-4 w-4 text-accent" />
+                <a href="tel:2013683333">201-368-3333</a>
+              </li>
+              <li className="flex items-start gap-2">
+                <Printer className="mt-0.5 h-4 w-4 text-accent" /> Fax: 201-368-3334
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 text-accent" /> Westfield, Indiana
+              </li>
+              <li className="flex items-start gap-2">
+                <Mail className="mt-0.5 h-4 w-4 text-accent" /> care@westfieldrx.com
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">Hours</h4>
+            <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-accent-light">
+              Hours
+            </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Mon – Fri: 9:00 AM – 7:00 PM</li>
-              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Saturday: 10:00 AM – 5:00 PM</li>
-              <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Sunday: Closed</li>
+              <li className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-accent" /> Mon – Fri: 9:00 AM – 7:00 PM
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-accent" /> Saturday: 10:00 AM – 5:00 PM
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-accent" /> Sunday: Closed
+              </li>
             </ul>
             <form className="mt-5">
               <label className="text-xs text-primary-foreground/70">Health newsletter</label>

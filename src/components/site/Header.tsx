@@ -54,7 +54,10 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
-          <a href="tel:2013683333" className="flex items-center gap-2 text-sm font-semibold text-primary">
+          <a
+            href="tel:2013683333"
+            className="flex items-center gap-2 text-sm font-semibold text-primary"
+          >
             <Phone className="h-4 w-4" /> 201-368-3333
           </a>
           <Link
@@ -87,7 +90,10 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <a href="tel:2013683333" className="mt-2 rounded-lg bg-soft px-3 py-2 text-sm font-semibold text-primary">
+            <a
+              href="tel:2013683333"
+              className="mt-2 rounded-lg bg-soft px-3 py-2 text-sm font-semibold text-primary"
+            >
               Call 201-368-3333
             </a>
           </div>

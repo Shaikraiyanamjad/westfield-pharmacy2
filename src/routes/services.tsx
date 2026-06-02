@@ -1,34 +1,107 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
-  Pill, Syringe, HeartPulse, Activity, Package, Sparkles, Truck, FileText,
-  ClipboardList, Stethoscope, ShieldCheck, Briefcase, ArrowRight,
+  Pill,
+  Syringe,
+  HeartPulse,
+  Activity,
+  Package,
+  Sparkles,
+  Truck,
+  FileText,
+  ClipboardList,
+  Stethoscope,
+  ShieldCheck,
+  Briefcase,
+  ArrowRight,
 } from "lucide-react";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { pageMeta } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/services")({
-  head: () => pageMeta({
-    title: "Pharmacy Services",
-    description: "Prescription medication, immunizations, OTC, DME, supplements, free local delivery, patient counseling, and more at Westfield Pharmacy in Indiana.",
-    path: "/services",
-  }),
+  head: () =>
+    pageMeta({
+      title: "Pharmacy Services",
+      description:
+        "Prescription medication, immunizations, OTC, DME, supplements, free local delivery, patient counseling, and more at Westfield Pharmacy in Indiana.",
+      path: "/services",
+    }),
   component: ServicesPage,
 });
 
 const services = [
-  { icon: Pill, title: "Prescription Medicine", desc: "Fast, accurate filling with personal attention. Most prescriptions ready in 15 minutes.", benefits: ["Auto-refills", "Generic options", "Synchronization"] },
-  { icon: Syringe, title: "Immunizations", desc: "Flu, COVID-19, shingles, travel, and adult wellness vaccines administered by certified pharmacists.", benefits: ["Walk-ins welcome", "Insurance billed", "All ages"] },
-  { icon: HeartPulse, title: "OTC Medications", desc: "Trusted over-the-counter brands with expert guidance on selection.", benefits: ["Cold & flu", "Pain relief", "Allergy"] },
-  { icon: Activity, title: "Diabetic Supplies", desc: "Meters, test strips, lancets, and complete diabetic care kits.", benefits: ["Medicare billing", "Brand variety", "Education"] },
-  { icon: Package, title: "Durable Medical Equipment", desc: "DME for home use — mobility, respiratory, recovery, and daily living.", benefits: ["Insurance billing", "Local delivery", "Setup support"] },
-  { icon: Sparkles, title: "Supplements & Vitamins", desc: "Premium wellness brands curated by our pharmacists.", benefits: ["Quality tested", "Pharmacist picks", "Wide selection"] },
-  { icon: Truck, title: "Free Local Delivery", desc: "Same-day medication delivery across Westfield at no cost.", benefits: ["Same day", "Contactless", "Tracking"] },
-  { icon: FileText, title: "E-Prescribing", desc: "Direct electronic prescriptions from your physician — no paper needed.", benefits: ["Faster fills", "Fewer errors", "Easy refills"] },
-  { icon: ClipboardList, title: "Patient Counseling", desc: "Clear, one-on-one guidance on dosing, interactions, and side effects.", benefits: ["Private", "Multilingual", "Free"] },
-  { icon: Stethoscope, title: "Pharmacist Consultation", desc: "Medication therapy management and personalized care reviews.", benefits: ["By appointment", "Comprehensive", "Insurance billed"] },
-  { icon: ShieldCheck, title: "Surgical & Medical Supplies", desc: "Clinical-grade supplies for home recovery and care.", benefits: ["Quality brands", "Quick fulfillment", "Bulk options"] },
-  { icon: Briefcase, title: "Office & Corporate Supplies", desc: "Workplace first aid and wellness orders with corporate billing.", benefits: ["Bulk pricing", "Net terms", "Recurring orders"] },
+  {
+    icon: Pill,
+    title: "Prescription Medicine",
+    desc: "Fast, accurate filling with personal attention. Most prescriptions ready in 15 minutes.",
+    benefits: ["Auto-refills", "Generic options", "Synchronization"],
+  },
+  {
+    icon: Syringe,
+    title: "Immunizations",
+    desc: "Flu, COVID-19, shingles, travel, and adult wellness vaccines administered by certified pharmacists.",
+    benefits: ["Walk-ins welcome", "Insurance billed", "All ages"],
+  },
+  {
+    icon: HeartPulse,
+    title: "OTC Medications",
+    desc: "Trusted over-the-counter brands with expert guidance on selection.",
+    benefits: ["Cold & flu", "Pain relief", "Allergy"],
+  },
+  {
+    icon: Activity,
+    title: "Diabetic Supplies",
+    desc: "Meters, test strips, lancets, and complete diabetic care kits.",
+    benefits: ["Medicare billing", "Brand variety", "Education"],
+  },
+  {
+    icon: Package,
+    title: "Durable Medical Equipment",
+    desc: "DME for home use — mobility, respiratory, recovery, and daily living.",
+    benefits: ["Insurance billing", "Local delivery", "Setup support"],
+  },
+  {
+    icon: Sparkles,
+    title: "Supplements & Vitamins",
+    desc: "Premium wellness brands curated by our pharmacists.",
+    benefits: ["Quality tested", "Pharmacist picks", "Wide selection"],
+  },
+  {
+    icon: Truck,
+    title: "Free Local Delivery",
+    desc: "Same-day medication delivery across Westfield at no cost.",
+    benefits: ["Same day", "Contactless", "Tracking"],
+  },
+  {
+    icon: FileText,
+    title: "E-Prescribing",
+    desc: "Direct electronic prescriptions from your physician — no paper needed.",
+    benefits: ["Faster fills", "Fewer errors", "Easy refills"],
+  },
+  {
+    icon: ClipboardList,
+    title: "Patient Counseling",
+    desc: "Clear, one-on-one guidance on dosing, interactions, and side effects.",
+    benefits: ["Private", "Multilingual", "Free"],
+  },
+  {
+    icon: Stethoscope,
+    title: "Pharmacist Consultation",
+    desc: "Medication therapy management and personalized care reviews.",
+    benefits: ["By appointment", "Comprehensive", "Insurance billed"],
+  },
+  {
+    icon: ShieldCheck,
+    title: "Surgical & Medical Supplies",
+    desc: "Clinical-grade supplies for home recovery and care.",
+    benefits: ["Quality brands", "Quick fulfillment", "Bulk options"],
+  },
+  {
+    icon: Briefcase,
+    title: "Office & Corporate Supplies",
+    desc: "Workplace first aid and wellness orders with corporate billing.",
+    benefits: ["Bulk pricing", "Net terms", "Recurring orders"],
+  },
 ];
 
 function ServicesPage() {
@@ -68,11 +141,23 @@ function ServicesPage() {
         </div>
 
         <div className="mt-16 rounded-3xl bg-gradient-primary p-10 text-center text-primary-foreground shadow-elegant md:p-14">
-          <h2 className="font-display text-3xl font-bold md:text-4xl">Need help choosing a service?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">Our pharmacists are happy to guide you. Give us a call or stop by anytime.</p>
+          <h2 className="font-display text-3xl font-bold md:text-4xl">
+            Need help choosing a service?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
+            Our pharmacists are happy to guide you. Give us a call or stop by anytime.
+          </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href="tel:2013683333" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary shadow-card">Call 201-368-3333</a>
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-sm font-semibold text-accent-foreground">
+            <a
+              href="tel:2013683333"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary shadow-card"
+            >
+              Call 201-368-3333
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-accent px-6 py-3 text-sm font-semibold text-accent-foreground"
+            >
               Contact Us <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

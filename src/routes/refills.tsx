@@ -5,11 +5,13 @@ import { PageShell, PageHero } from "@/components/site/PageShell";
 import { pageMeta } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/refills")({
-  head: () => pageMeta({
-    title: "Prescription Refills",
-    description: "Request a prescription refill online at Westfield Pharmacy. Fast, secure, and free local delivery available.",
-    path: "/refills",
-  }),
+  head: () =>
+    pageMeta({
+      title: "Prescription Refills",
+      description:
+        "Request a prescription refill online at Westfield Pharmacy. Fast, secure, and free local delivery available.",
+      path: "/refills",
+    }),
   component: RefillsPage,
 });
 
@@ -50,11 +52,16 @@ function RefillsPage() {
                 <Check className="h-8 w-8" />
               </span>
               <h2 className="mt-5 font-display text-2xl font-bold">Refill request received</h2>
-              <p className="mt-2 text-muted-foreground">We'll contact you shortly with pickup or delivery details.</p>
+              <p className="mt-2 text-muted-foreground">
+                We'll contact you shortly with pickup or delivery details.
+              </p>
             </div>
           ) : (
             <form
-              onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSubmitted(true);
+              }}
               className="space-y-5"
             >
               <div className="flex items-center gap-3">
@@ -77,8 +84,16 @@ function RefillsPage() {
                 <label className="text-sm font-medium">Delivery preference</label>
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   {["Pickup in-store", "Free local delivery"].map((opt) => (
-                    <label key={opt} className="flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-soft p-3 text-sm font-medium hover:border-primary">
-                      <input type="radio" name="delivery" defaultChecked={opt === "Pickup in-store"} className="accent-primary" />
+                    <label
+                      key={opt}
+                      className="flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-soft p-3 text-sm font-medium hover:border-primary"
+                    >
+                      <input
+                        type="radio"
+                        name="delivery"
+                        defaultChecked={opt === "Pickup in-store"}
+                        className="accent-primary"
+                      />
                       {opt}
                     </label>
                   ))}
@@ -107,7 +122,8 @@ function RefillsPage() {
                 Submit Refill Request
               </button>
               <p className="text-center text-xs text-muted-foreground">
-                By submitting, you consent to be contacted by Westfield Pharmacy regarding your prescription.
+                By submitting, you consent to be contacted by Westfield Pharmacy regarding your
+                prescription.
               </p>
             </form>
           )}
@@ -117,10 +133,23 @@ function RefillsPage() {
   );
 }
 
-function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <div>
-      <label htmlFor={name} className="text-sm font-medium">{label}{required && <span className="text-destructive">*</span>}</label>
+      <label htmlFor={name} className="text-sm font-medium">
+        {label}
+        {required && <span className="text-destructive">*</span>}
+      </label>
       <input
         id={name}
         name={name}

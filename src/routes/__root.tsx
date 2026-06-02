@@ -78,7 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Westfield Pharmacy | Trusted Community Pharmacy in Westfield, IN" },
-      { name: "description", content: "Westfield Pharmacy — prescriptions, immunizations, free local delivery, and expert pharmacist care in Westfield, Indiana. Call 201-368-3333." },
+      {
+        name: "description",
+        content:
+          "Westfield Pharmacy — prescriptions, immunizations, free local delivery, and expert pharmacist care in Westfield, Indiana. Call 201-368-3333.",
+      },
       { name: "author", content: "Westfield Pharmacy" },
       { name: "theme-color", content: "#0E4AA8" },
       { property: "og:site_name", content: "Westfield Pharmacy" },
@@ -89,7 +93,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap",
+      },
     ],
     scripts: [
       {
@@ -100,7 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Westfield Pharmacy",
           telephone: "+1-201-368-3333",
           faxNumber: "+1-201-368-3334",
-          address: { "@type": "PostalAddress", addressLocality: "Westfield", addressRegion: "IN", addressCountry: "US" },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Westfield",
+            addressRegion: "IN",
+            addressCountry: "US",
+          },
           openingHours: ["Mo-Fr 09:00-19:00", "Sa 10:00-17:00"],
         }),
       },
